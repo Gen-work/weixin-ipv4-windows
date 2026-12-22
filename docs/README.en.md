@@ -6,6 +6,8 @@ This independent, open-source utility may help if Weixin for Windows is slow to 
 
 **Try this only if you have working IPv4.** The utility blocks some outbound IPv6 connections for one executable. Weixin decides whether to retry over IPv4. If a service requires IPv6, it may stop working until you restore the original behavior.
 
+**Seeing placeholders instead of images?** Weixin can keep trying IPv6 while the rule is `ON`. Read the [case study and comparison procedure](diagnosis.en.md) to see why a quick file download can miss delays in chat images.
+
 ## Quick start
 
 You need Windows PowerShell 5.1 and Windows Firewall. Both are built into Windows. No installer or extra packages are required. On a managed PC, check with your administrator before changing firewall rules.
