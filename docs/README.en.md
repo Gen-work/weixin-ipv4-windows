@@ -13,7 +13,7 @@ You need Windows PowerShell 5.1 and Windows Firewall. Both are built into Window
 1. Start Weixin and leave it running. Download the ZIP from [this repository](https://github.com/Gen-work/weixin-ipv4-windows) and extract **all** files to a local folder. Keep them together.
 2. Double-click **`Check.cmd`**. This read-only check looks for one distinct path among running `Weixin.exe` processes. `OFF` means the tool's rule is absent. `ON` means a matching rule was verified in both policy stores. If multiple copies run from different paths, use `-ProgramPath` as shown below.
 3. Double-click **`Enable.cmd`** and approve the Windows User Account Control (UAC) prompt if shown. Look for `ON` to confirm verification of both the saved rule (`PersistentStore`) and the current firewall policy (`ActiveStore`).
-4. Quit Weixin completely, including its notification area icon, then reopen it. Test new transfers so existing connections and cached files do not skew the result.
+4. Closing the window may leave Weixin running in the background. Wait for calls and important transfers to finish. Right-click the Weixin icon in the Windows notification area (check the **∧** menu if the icon is hidden) and choose **Exit**. Reopen Weixin, sign in and test with a file that isn't cached on this PC. You can leave Windows running.
 
 **To undo the change**, double-click **`Restore.cmd`** and approve the UAC prompt if shown. Look for `OFF` to confirm the tool's rule is absent from both policy stores. Restart Weixin and run `Check.cmd` again. Rebooting Windows or deleting the extracted folder leaves the rule in place.
 
