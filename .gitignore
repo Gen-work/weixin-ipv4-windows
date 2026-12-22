@@ -1,0 +1,16 @@
+# Keep local diagnostics, archives and test attachments out of the repository.
+*.csv
+*.log
+*.jsonl
+*.etl
+*.pcap*
+*.dmp
+*.dat*
+*.zip
+*.exe
+*.png
+*.jpg
+*.local.*
+.env*
+Thumbs.db
+Desktop.ini
