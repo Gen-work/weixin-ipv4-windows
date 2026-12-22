@@ -8,6 +8,8 @@ This independent, open-source utility may help if Weixin for Windows is slow to 
 
 **Seeing placeholders instead of images?** Weixin can keep trying IPv6 while the rule is `ON`. Read the [case study and comparison procedure](diagnosis.en.md) to see why a quick file download can miss delays in chat images.
 
+**Optional local proxy experiment**　[Run a Weixin-only IPv4 relay with sing-box](relay.en.md). Image transfers felt faster in one session. Neither attachment finished downloading again. The quick start below covers the firewall utility only. `Restore.cmd` leaves the in-app proxy setting unchanged.
+
 ## Quick start
 
 You need Windows PowerShell 5.1 and Windows Firewall. Both are built into Windows. No installer or extra packages are required. On a managed PC, check with your administrator before changing firewall rules.

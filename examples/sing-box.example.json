@@ -1,0 +1,37 @@
+{
+  "log": { "level": "warn" },
+  "dns": {
+    "servers": [{ "type": "local", "tag": "local4" }],
+    "strategy": "ipv4_only"
+  },
+  "inbounds": [{
+    "type": "mixed",
+    "tag": "weixin",
+    "listen": "127.0.0.1",
+    "listen_port": 38128,
+    "set_system_proxy": false
+  }],
+  "outbounds": [{
+    "type": "direct",
+    "tag": "direct4",
+    "domain_resolver": { "server": "local4", "strategy": "ipv4_only" }
+  }],
+  "route": {
+    "find_process": true,
+    "rules": [
+      {
+        "process_path_regex": ["(?i)^C:\\\\Apps\\\\Weixin\\\\Weixin\\.exe$"],
+        "invert": true,
+        "action": "reject",
+        "no_drop": true
+      },
+      { "ip_version": 6, "action": "reject", "no_drop": true },
+      { "ip_is_private": true, "action": "reject", "no_drop": true },
+      { "action": "resolve", "server": "local4", "strategy": "ipv4_only" },
+      { "ip_is_private": true, "action": "reject", "no_drop": true },
+      { "ip_cidr": ["0.0.0.0/8", "127.0.0.0/8", "169.254.0.0/16", "10.0.0.0/8", "172.16.0.0/12", "192.168.0.0/16", "224.0.0.0/4", "240.0.0.0/4"], "action": "reject", "no_drop": true },
+      { "ip_cidr": ["0.0.0.0/0"], "action": "route", "outbound": "direct4" },
+      { "action": "reject", "no_drop": true }
+    ]
+  }
+}
