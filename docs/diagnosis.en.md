@@ -19,7 +19,7 @@ In a separate session we kept the firewall rule enabled, signed in again and tri
 | File uploads | Both 8 MiB and 2 MiB files uploaded. The main transfers finished about 2.9 and 1.1 seconds after local copies appeared. |
 | Re-downloading the PC’s own attachments | 0/2 completed, each pending for at least about 40 seconds. Restoring originals does not count as a download. A new file from the phone remains untested. |
 
-While receiving images, the main executable also made 53 direct IPv4 TCP connection requests and 34 IPv6 UDP attempts. The latter matched local drop events. A helper process was denied proxy access. Calls and mini programs remain untested.
+While receiving images, the main executable also made 53 direct IPv4 TCP connection requests and 34 IPv6 UDP attempts. The latter matched local drop events. The proxy also denied a helper process access. We later traced [Official Account pages failing to load](official-accounts.en.md) to this restriction and a DNS refusal. Calls and mini programs remain untested.
 
 **Network comparison**　An ISP-internal IPv6 service worked while several public IPv6 destinations failed. In a separate 120-second test with upstream IPv6 passthrough off, Windows retained its old default route and DNS servers. Downloads succeeded both during the test and after restoration. That comparison cannot establish a benefit from disabling IPv6 across a household. These tools leave the router unchanged.
 

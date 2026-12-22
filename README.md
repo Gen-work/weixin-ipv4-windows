@@ -12,6 +12,8 @@
 
 **可选的本地代理实验**　[用 sing-box 只给微信转发 IPv4](docs/relay.zh-CN.md)。一次实测中图片收发体感更快，两份附件重下仍未完成。下方快速使用仅涉及防火墙。`Restore.cmd` 不会关闭微信内的代理。
 
+**聊天正常，公众号却报 `ERR_CONNECTION_RESET`？** 如果启用了上面的代理，默认白名单可能拦住了微信内置浏览器。[从 118 次没转发的请求查起](docs/official-accounts.zh-CN.md)，或直接看[怎样单独放行内置浏览器](docs/relay.zh-CN.md#公众号文章打不开时)。
+
 ## 快速使用
 
 需要 Windows 自带的 Windows PowerShell 5.1 和 Windows 防火墙。受单位管理的电脑请先咨询管理员。

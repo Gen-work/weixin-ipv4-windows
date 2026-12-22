@@ -10,6 +10,8 @@ This independent, open-source utility may help if Weixin for Windows is slow to 
 
 **Optional local proxy experiment**　[Run a Weixin-only IPv4 relay with sing-box](relay.en.md). Image transfers felt faster in one session. Neither attachment finished downloading again. The quick start below covers the firewall utility only. `Restore.cmd` leaves the in-app proxy setting unchanged.
 
+**Chat works but Official Accounts show `ERR_CONNECTION_RESET`?** The default relay allows only `Weixin.exe`. [How we traced the resets to the browser helper and DNS](official-accounts.en.md) explains when to try `-IncludeWeChatAppEx` and how to check whether you need the optional DNS rule.
+
 ## Quick start
 
 You need Windows PowerShell 5.1 and Windows Firewall. Both are built into Windows. No installer or extra packages are required. On a managed PC, check with your administrator before changing firewall rules.
